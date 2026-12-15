@@ -10,9 +10,16 @@ Everything happens on your computer. There is no account, no cloud, no tracking 
 
 ## Install
 
-1. Download `TekShift-2.0.0-win64.zip` from the [Releases](https://github.com/Napistu69/TekShift/releases) page.
-2. Unzip it anywhere, for example a new folder `TekShift-2.0.0`, and double-click `TekShift.exe`. There is nothing to install.
-3. ffmpeg, the free program that does the converting, is included in the `_internal\ffmpeg` folder. It is an LGPL build with no GPL parts.
+**Windows, two ways** (on the [Releases page](https://github.com/Napistu69/TekShift/releases), from the next release on):
+- **Installer (recommended):** `TekShift-<version>-win64-setup.exe`. Installs for you only, no admin rights needed. A newer
+  version installs over the old one in the same place, so your Start-menu and desktop shortcuts keep working.
+- **Portable:** `TekShift-<version>-win64-portable.zip`. Unzip it anywhere and double-click **`TekShift.exe`** in the `TekShift`
+  folder. Keep the folder together.
+- **`SHA256SUMS.txt`** lists the checksum of both files, so you can check a download is complete and unchanged.
+
+(2.0.0 and earlier shipped only as `TekShift-<version>-win64.zip`.)
+
+ffmpeg, the free program that does the converting, is included in the `_internal\ffmpeg` folder. It is an LGPL build with no GPL parts.
 
 The app is not signed, so Windows may show "unknown publisher" the first time. Click **More info**, then **Run anyway**.
 
@@ -104,7 +111,8 @@ You need Python 3.12 and an internet connection.
 build_windows.bat
 ```
 
-The script installs the pinned packages, downloads the pinned LGPL ffmpeg (checked against its SHA-256), runs the tests, builds `dist\TekShift\TekShift.exe`, and makes `dist\TekShift-2.0.0-win64.zip` with its checksum. It refuses to run inside `C:\TekTribe` or a Proton Drive folder.
+The script installs the pinned packages, downloads the pinned LGPL ffmpeg (checked against its SHA-256), runs the tests, builds `dist\TekShift\TekShift.exe`, and makes, in `release\`, the installer, the portable zip and `SHA256SUMS.txt` (the installer needs Inno Setup 6 or 7;
+add `-SkipInstaller` for the zip only). It refuses to run inside `C:\TekTribe` or a Proton Drive folder.
 
 ## Run from source and test
 
