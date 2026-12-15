@@ -21,7 +21,7 @@ from ..presets import AUDIO_PRESETS, FAMILY_PRESETS, OutputSpec
 from ..settings import Settings
 from ..tagger import AlbumMeta
 from . import settings_pages
-from .pages import TITLE_ROLES, AboutPage, AlbumPage, ConvertPage, HistoryPage
+from .pages import title_roles, AboutPage, AlbumPage, ConvertPage, HistoryPage
 from .tasks import JobBridge, run_task
 from .theme.manager import manager
 from .theme.settings_kit import PreviewText
@@ -116,7 +116,7 @@ class TekShiftWindow(GlassShell):
     def on_built(self):
         tb = getattr(self, "titlebar", None)
         if tb is not None and hasattr(getattr(tb, "title", None), "first_role"):
-            tb.title.first_role, tb.title.second_role = TITLE_ROLES
+            tb.title.first_role, tb.title.second_role = title_roles()
             tb.title._refresh()
 
     @property

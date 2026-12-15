@@ -90,7 +90,7 @@ def test_readme_links_all_six_shots_and_they_exist():
         rel = f"docs/shots/{name}.png"
         assert f"({rel})" in readme, rel
         assert os.path.getsize(os.path.join(ROOT, rel)) > 10_000, rel
-    assert "TekTribe Audio Converter & Tagger" in readme and "Napistu69/TekTribe-Audio-Converter" in readme
+    assert "TekTribe Audio Converter & Tagger" in readme and "Napistu69/TekShift" in readme
     assert "NOTICE" in readme and "LICENSE" in readme and "mutagen" in readme
     assert "TekShift.exe" in readme
 

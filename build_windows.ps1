@@ -10,12 +10,14 @@ Options:
 Downloads (all pinned or checksum-checked):
     * Python packages from PyPI into .venv-build\ (PySide6-Essentials, Pillow, PyInstaller, pytest)
     * the LGPL ffmpeg, pinned BtbN build, SHA-256 checked (~83 MB)   -> vendor\ffmpeg\
-Makes: dist\TekShift\TekShift.exe (with LICENSE and NOTICE beside it), dist\TekShift-<version>-win64.zip and
-its .sha256 file. Touches nothing outside this folder except pip's download cache. It refuses to run inside
+Makes: dist\TekShift\TekShift.exe (with LICENSE and NOTICE beside it), and in release\ the Windows Installer
+(TekShift-<version>-win64-setup.exe), the portable zip (TekShift-<version>-win64-portable.zip) and SHA256SUMS.txt.
+The installer needs Inno Setup 6 (free, open source); -SkipInstaller makes only the zip. Touches nothing outside this folder except pip's download cache. It refuses to run inside
 C:\TekTribe or a Proton Drive folder, so a build never writes into your release or synced folders.
 #>
 param(
     [switch]$SkipTests,
+    [switch]$SkipInstaller,
     [string]$Python = "py -3.12"
 )
 $ErrorActionPreference = "Stop"
@@ -74,12 +76,9 @@ $p = Start-Process -FilePath "$app\TekShift.exe" -ArgumentList "--diagnose", "$e
 if ($p.ExitCode -ne 0) { throw "Self-check failed (exit $($p.ExitCode)); see $env:TEMP\tekshift-diagnose.json" }
 Write-Host "Self-check passed"
 
-Step "6/7  Zip"
-$v = & $py -c "from tekshift import APP_NAME, APP_VERSION; print(f'{APP_NAME}-{APP_VERSION}-win64')"
-if (Test-Path "dist\$v.zip") { Remove-Item "dist\$v.zip" }
-Compress-Archive -Path "$app\*" -DestinationPath "dist\$v.zip"
+Step "6/7  Installer, portable zip and SHA256SUMS.txt"
+$v = (& $py -c "from tekshift import APP_VERSION; print(APP_VERSION)").Trim()
+& "$PSScriptRoot\packaging\make_release.ps1" -AppDir $app -Version $v -OutDir release -SkipInstaller:$SkipInstaller
 
-Step "7/7  SHA-256"
-(Get-FileHash "dist\$v.zip" -Algorithm SHA256).Hash + "  $v.zip" | Out-File "dist\$v.zip.sha256" -Encoding ascii
-Get-Content "dist\$v.zip.sha256"
-Write-Host "`nDone: dist\$v.zip  (unzip anywhere and run TekShift.exe)" -ForegroundColor Green
+Step "7/7  Done"
+Write-Host "`nDone: release\  (installer, portable zip, SHA256SUMS.txt)" -ForegroundColor Green

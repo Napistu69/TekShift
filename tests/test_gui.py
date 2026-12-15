@@ -34,7 +34,7 @@ def test_window_starts_on_convert_with_gold_tek_and_ember_shift(make_window):
     assert title.parts() == ("Tek", "Shift")
     assert (title.first_role, title.second_role) == ("action", "danger")
     t = manager().theme
-    assert (t.action.upper(), t.danger.upper()) == ("#D9A441", "#E5573B")        # TekTribe Ember
+    assert (t.action.upper(), t.danger.upper()) == ("#D9A441", "#E5573B")        # Ember
     assert "#d9a441" in title.text().lower() and "#e5573b" in title.text().lower()
     assert win.windowTitle().startswith("TekShift")
 
@@ -258,7 +258,7 @@ def test_about_links_version_and_copy(make_window):
     assert (about.title.first_role, about.title.second_role) == ("action", "danger")
     about.gh.click()
     about.ov.click()
-    assert win.urls == ["https://github.com/Napistu69/TekTribe-Audio-Converter", "https://overseer.ae"]
+    assert win.urls == ["https://github.com/Napistu69/TekShift", "https://overseer.ae"]
     about.copy.click()
     text = QGuiApplication.clipboard().text()
     assert text.startswith(f"TekShift {APP_VERSION}") and "ffmpeg" in text

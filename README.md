@@ -2,7 +2,7 @@
 
 **TekShift** is a free Windows app that converts audio and video on your own PC. It turns songs into MP3, M4A, Opus, OGG, FLAC, ALAC or WAV, and videos into MP4, WebM or MKV. It can shrink a video to fit Discord's 20 MB limit, pull the sound out of a video, or change a video's container without losing quality. The **Album tags** panel adds artist, album, year, track numbers, lyrics and cover art.
 
-It used to be called **TekTribe Audio Converter & Tagger** (versions 1.x, which only did audio). The GitHub project keeps its old name, [Napistu69/TekTribe-Audio-Converter](https://github.com/Napistu69/TekTribe-Audio-Converter), so old links still work.
+It used to be called **TekTribe Audio Converter & Tagger** (versions 1.x, which only did audio). The GitHub project is now [Napistu69/TekShift](https://github.com/Napistu69/TekShift); the old TekTribe-Audio-Converter address redirects there, so old links still work.
 
 Everything happens on your computer. There is no account, no cloud, no tracking and no ads. Your original files are only read, never changed, and no existing file is ever written over.
 
@@ -10,7 +10,7 @@ Everything happens on your computer. There is no account, no cloud, no tracking 
 
 ## Install
 
-1. Download `TekShift-2.0.0-win64.zip` from the [Releases](https://github.com/Napistu69/TekTribe-Audio-Converter/releases) page.
+1. Download `TekShift-2.0.0-win64.zip` from the [Releases](https://github.com/Napistu69/TekShift/releases) page.
 2. Unzip it anywhere, for example a new folder `TekShift-2.0.0`, and double-click `TekShift.exe`. There is nothing to install.
 3. ffmpeg, the free program that does the converting, is included in the `_internal\ffmpeg` folder. It is an LGPL build with no GPL parts.
 
@@ -68,14 +68,14 @@ Settings are kept in `%APPDATA%\TekTribe\TekShift\`.
 
 - **Conversion & output:** default output folder, how files are named, subfolders per format, and whether to open the output folder when done.
 - **FFmpeg:** which ffmpeg is used, picking your own, a self-check, and graphics card or processor encoding.
-- **Appearance:** theme (TekTribe Ember by default), font, text size 7–28 pt, screen scale 100–200%, and your own colours.
+- **Appearance:** theme (Ember by default, Jungle and others), font, text size 7–28 pt, screen scale 100–200%, and your own colours.
 - **Updates:** the check when TekShift starts is **off** by default.
 
 If you used version 1.x, TekShift reads your old settings once. The old settings file is never changed.
 
 ![Settings, FFmpeg section](docs/shots/settings.png)
 
-**About** shows the version, the MIT licence, which ffmpeg is used, and buttons for [GitHub](https://github.com/Napistu69/TekTribe-Audio-Converter) and [overseer.ae](https://overseer.ae).
+**About** shows the version, the MIT licence, which ffmpeg is used, and buttons for [GitHub](https://github.com/Napistu69/TekShift) and [overseer.ae](https://overseer.ae).
 
 ![About TekShift](docs/shots/about.png)
 

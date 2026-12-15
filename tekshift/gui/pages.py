@@ -24,7 +24,14 @@ from .theme.layout import SideBySide, header, pad, px, scroll_page
 from .theme.settings_kit import combo, field
 from .theme.widgets import AppMark, GlassPanel, SegmentedControl, button, ibutton, icon_only, label
 
-TITLE_ROLES = ("action", "danger")      # "Tek" in the theme's gold button colour, "Shift" in its ember red
+TITLE_ROLES = ("action", "danger")          # Ember: "Tek" in the theme's gold button colour, "Shift" in its ember red
+THEME_TITLE_ROLES = {"jungle": ("action", "text")}   # Jungle: "Tek" in spring green #00FF7F, "Shift" in white
+
+
+def title_roles() -> tuple[str, str]:
+    """The two colours of the split title for the current theme (the same pairs TekCast uses)."""
+    from .theme import manager
+    return THEME_TITLE_ROLES.get(manager().appearance.theme, TITLE_ROLES)
 STATUS_TEXT = {QUEUED: "Waiting", RUNNING: "Working", DONE: "Done", ERROR: "Failed", CANCELLED: "Cancelled",
                SKIPPED: "Skipped"}
 STATUS_CHIP = {QUEUED: "dim", RUNNING: "accent", DONE: "accent", ERROR: "danger", CANCELLED: "warn", SKIPPED: "warn"}
@@ -35,7 +42,7 @@ TAG_LABELS = (("album", "Album"), ("keep", "Keep"), ("strip", "None"))
 
 
 def title_widget(role: str | None = None) -> SplitTitle:
-    t = SplitTitle("Tek", "Shift", first_role=TITLE_ROLES[0], second_role=TITLE_ROLES[1])
+    t = SplitTitle("Tek", "Shift", first_role=title_roles()[0], second_role=title_roles()[1])
     if role:
         t.setProperty("role", role)
     return t

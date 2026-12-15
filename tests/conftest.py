@@ -114,7 +114,7 @@ def flush_deletes():
     QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
-def look(isolated_config, font_size=10, ui_scale=100, theme="tektribe"):
+def look(isolated_config, font_size=10, ui_scale=100, theme="ember"):
     from tekshift.gui.theme import Appearance, ThemeManager, set_manager
     set_manager(ThemeManager(Appearance(theme=theme, font_size=font_size, ui_scale=ui_scale),
                              isolated_config / "appearance.json"))
