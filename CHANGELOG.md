@@ -2,6 +2,10 @@
 
 All notable changes to TekShift are listed here. Versions follow semantic versioning.
 
+## [2.1.1] - 2026-12-17
+- About: the note under the old name said the GitHub project keeps its old name, but it was renamed to Napistu69/TekShift. It now says so; links to the old name still lead there.
+- README: the Installer and portable zip are on the Releases page now (it said "from the next release on").
+
 ## [2.1.0] - 2026-12-15
 - Default theme is now called simply "Ember" (old "TekTribe Ember" settings still load as Ember).
 - New "Jungle" theme: text #FFFFFF, accent #55FF00, background #00AA00, buttons #00FF7F.

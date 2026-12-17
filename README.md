@@ -1,4 +1,4 @@
-# TekShift 2.1.0
+# TekShift 2.1.1
 
 **TekShift** is a free Windows app that converts audio and video on your own PC. It turns songs into MP3, M4A, Opus, OGG, FLAC, ALAC or WAV, and videos into MP4, WebM or MKV. It can shrink a video to fit Discord's 20 MB limit, pull the sound out of a video, or change a video's container without losing quality. The **Album tags** panel adds artist, album, year, track numbers, lyrics and cover art.
 
@@ -10,7 +10,7 @@ Everything happens on your computer. There is no account, no cloud, no tracking 
 
 ## Install
 
-**Windows, two ways** (on the [Releases page](https://github.com/Napistu69/TekShift/releases), from the next release on):
+**Windows, two ways** (on the [Releases page](https://github.com/Napistu69/TekShift/releases)):
 - **Installer (recommended):** `TekShift-<version>-win64-setup.exe`. Installs for you only, no admin rights needed. A newer
   version installs over the old one in the same place, so your Start-menu and desktop shortcuts keep working.
 - **Portable:** `TekShift-<version>-win64-portable.zip`. Unzip it anywhere and double-click **`TekShift.exe`** in the `TekShift`

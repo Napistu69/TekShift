@@ -598,8 +598,8 @@ class AboutPage(QWidget):
         col.addWidget(label("Free audio and video converter with an album tagger. Built for the Tribe; asks nothing "
                             "in return. No account, no cloud, no tracking, no ads, no watermarks. Your files are "
                             "only read, and nothing is ever written over. MIT licence.", "dim", wrap=True))
-        col.addWidget(label(f"Formerly {APP_FORMER_NAME}. The GitHub project keeps its old name ({GITHUB_REPO}) so "
-                            "old links keep working.", "faint", wrap=True))
+        col.addWidget(label(f"Formerly {APP_FORMER_NAME}. The GitHub project is now {GITHUB_REPO}; "
+                            "links to the old name still lead there.", "faint", wrap=True))
         v.addWidget(SideBySide(logo if logo.has_image() else AppMark(68, "shift"), col_holder, min_main=300,
                                spacing=20))
         v.addSpacing(px(10))
