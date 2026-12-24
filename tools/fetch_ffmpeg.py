@@ -15,12 +15,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BTBN_RELEASE = "autobuild-2026-12-07-13-42"
+BTBN_RELEASE = "autobuild-2026-12-24-14-01"
 BTBN = f"https://github.com/BtbN/FFmpeg-Builds/releases/download/{BTBN_RELEASE}"
 BTBN_RELEASE_PAGE = f"https://github.com/BtbN/FFmpeg-Builds/releases/tag/{BTBN_RELEASE}"
-FFMPEG_BUILD = "n9.1-12-g79619c55e3"
+FFMPEG_BUILD = "n9.1-58-gdc3fa0e87b"
 ASSET = f"ffmpeg-{FFMPEG_BUILD}-win64-lgpl-shared-9.1.zip"
-SHA256 = "0a815b30835695c08bdcc280ae288378d636f3d42f1421521ce74df3ce9e0a4c"
+SHA256 = "ef7f4a6d1a268cdff484d0d92d44746401b04aa2bfa6d3da08fd56f84417b9e5"
 
 
 def fetch(dest: Path = ROOT / "vendor" / "ffmpeg") -> Path:
