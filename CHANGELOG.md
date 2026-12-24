@@ -2,6 +2,10 @@
 
 All notable changes to TekShift are listed here. Versions follow semantic versioning.
 
+## [2.1.2] - 2026-12-24
+- Settings → Appearance: clicking a built-in theme preset now clears saved custom colour overrides so the chosen theme takes effect immediately.
+- CI: upgraded GitHub Actions workflow steps off deprecated Node.js 20 majors.
+
 ## [2.1.1] - 2026-12-17
 - About: the note under the old name said the GitHub project keeps its old name, but it was renamed to Napistu69/TekShift. It now says so; links to the old name still lead there.
 - README: the Installer and portable zip are on the Releases page now (it said "from the next release on").

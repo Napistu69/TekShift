@@ -10,7 +10,7 @@ and write local files. The only network code lives in updates.py and runs only w
 
 APP_NAME = "TekShift"
 APP_FORMER_NAME = "TekTribe Audio Converter & Tagger"
-APP_VERSION = "2.1.1"          # single source of truth: the exe resource and the build spec read this too
+APP_VERSION = "2.1.2"          # single source of truth: the exe resource and the build spec read this too
 APP_USER_MODEL_ID = "TekTribe.TekShift"     # Windows taskbar identity
 APP_COPYRIGHT = "Copyright (c) 2026 TekTribe / Napištu"
 APP_LICENSE = "MIT"
